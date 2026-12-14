@@ -97,6 +97,17 @@ python evaluate.py --ckpt runs/recipe_80ep/clamp/seed0/val_best.pt --subset 1000
 
 Evaluation runs twelve AutoAttack attacks one at a time: APGD-CE, APGD-DLR, FAB-T (100 steps) and Square (5,000 queries) in each of the three norms, with one restart and seed 20260709. It reports clean accuracy, accuracy under each attack, per-norm accuracy, the union over the three APGD-CE attacks, and the union over all twelve, which is the main number. `--subset 1000` uses a class-balanced subset of 100 images per class; the default is the full test set.
 
+## Results
+
+Union accuracy of each `val_best.pt` on the selection split (train[49000:50000], APGD with 20 steps in each norm), as recorded in its `train.json`. These are the numbers used to pick the checkpoint, not test results; `evaluate.py` gives the test numbers.
+
+| Recipe | Method | Seeds | Union accuracy (%) | Mean (%) |
+|---|---|---|---|---|
+| `recipe_80ep` | `clamp` | 0, 2, 3 | 47.3, 46.2, 46.1 | 46.5 |
+| `recipe_80ep` | `msd_at` | 0, 2, 3 | 44.0, 44.7, 43.3 | 44.0 |
+| `recipe_50ep_maini` | `clamp` | 0, 1 | 47.7, 48.9 | 48.3 |
+| `recipe_50ep_maini` | `msd_at` | 0, 1 | 48.1, 49.2 | 48.7 |
+
 ## Checkpoints
 
 The `val_best.pt` of every run, its `train.json`, and a `SHA256SUMS` file are in one [Google Drive folder](https://drive.google.com/drive/folders/1wurP_23VE4CnyyLhWAFDFhiZkDDg5iOl):
