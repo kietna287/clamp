@@ -99,7 +99,7 @@ Evaluation runs twelve AutoAttack attacks one at a time: APGD-CE, APGD-DLR, FAB-
 
 ## Checkpoints
 
-The `val_best.pt` of every run, its `train.json`, and a `SHA256SUMS` file are in one folder:
+The `val_best.pt` of every run, its `train.json`, and a `SHA256SUMS` file are in one [Google Drive folder](https://drive.google.com/drive/folders/1wurP_23VE4CnyyLhWAFDFhiZkDDg5iOl):
 
 ```
 clamp_ckpt/
@@ -114,6 +114,21 @@ python evaluate.py --ckpt clamp_ckpt/recipe_80ep/clamp/seed0/val_best.pt
 ```
 
 The 50-epoch runs also have a `val_best_meta.pt` metadata file from the original script; it is missing for `recipe_50ep_maini/clamp/seed0`.
+
+To check a download, run `sha256sum -c SHA256SUMS` (Linux) or `shasum -a 256 -c SHA256SUMS` (macOS) inside `clamp_ckpt`. The expected hashes are:
+
+| Run | sha256 of `val_best.pt` |
+|---|---|
+| `recipe_80ep/clamp/seed0` | `f02924cb230b6f355ccb831f7f82e89dbc0496ac7b5e678c3fb1dee616f1e6e1` |
+| `recipe_80ep/clamp/seed2` | `c6f24dd50b889e437fdae480158ec37a2e30560e8b95626b5f0b4596276cdad3` |
+| `recipe_80ep/clamp/seed3` | `5ca4e558b47add9ace555772c4284df9899408a7577335a0e86ae7a8f1ae9e12` |
+| `recipe_80ep/msd_at/seed0` | `e1dd1dac79854ca4a951f1eb3a16ef51ce27ba9fa8e226d172a36ed46bae7fa8` |
+| `recipe_80ep/msd_at/seed2` | `a224ed1df317526b5b328f96e31f528a1cd03fb4b7b776e6000ca3dcfa3452b3` |
+| `recipe_80ep/msd_at/seed3` | `3885c6e1fdfcf4f802a4545eadc84268e8c708b7d94eafe241fcbb560cc4f4bd` |
+| `recipe_50ep_maini/clamp/seed0` | `9e8ea901ab4676c1dfa35a9f5563ff40a83b348ae97487763742eac3bebb9fa1` |
+| `recipe_50ep_maini/clamp/seed1` | `64b8f812ff0105ce3767a280e17bebaef332315dbfde1b8d5895f06db49d5cc8` |
+| `recipe_50ep_maini/msd_at/seed0` | `469975cb1f8d1760ad1dc5a37cfe487112c95576418d0c396f95499b8d08cb2a` |
+| `recipe_50ep_maini/msd_at/seed1` | `cde00aea9a7e1d80dec94c9d3187830e2774c7073b15d7a494aae1fd863e886c` |
 
 ## Notes on the original runs
 
