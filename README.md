@@ -99,7 +99,7 @@ Evaluation runs twelve AutoAttack attacks one at a time: APGD-CE, APGD-DLR, FAB-
 
 ## Results
 
-Union accuracy of each `val_best.pt` on the selection split (train[49000:50000], APGD with 20 steps in each norm), as recorded in its `train.json`. These are the numbers used to pick the checkpoint, not test results; `evaluate.py` gives the test numbers.
+Union accuracy of each `val_best.pt` on the selection split (train[49000:50000], APGD with 20 steps in each norm), as recorded in its `train.json`. These are the numbers used to pick the checkpoint, not test results. No test-set numbers are reported here; `evaluate.py` computes them for any checkpoint.
 
 | Recipe | Method | Seeds | Union accuracy (%) | Mean (%) |
 |---|---|---|---|---|
@@ -154,4 +154,6 @@ The code keeps these choices of the original runs, so it reproduces them:
 
 - P. Maini, E. Wong, J. Z. Kolter. *Adversarial Robustness Against the Union of Multiple Perturbation Models.* ICML 2020. Code: locuslab/robust_union.
 - F. Croce, M. Hein. *Reliable evaluation of adversarial robustness with an ensemble of diverse parameter-free attacks.* ICML 2020. Code: fra31/auto-attack.
-- RAMP, whose `apgd_train` (`autopgd_train.py`) is the training APGD used here.
+- E. Jiang, G. Singh. *RAMP: Boosting Adversarial Robustness Against Multiple ℓp Perturbations for Universal Robustness.* NeurIPS 2024. Code: uiuc-focal-lab/ramp, whose `apgd_train` (`autopgd_train.py`) is the training APGD used here.
+
+`msd` and `apgd` in `attacks.py` are adapted from `msd_v0` in locuslab/robust_union and `apgd_train` in RAMP; those parts remain under the terms of their original repositories.
