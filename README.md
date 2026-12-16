@@ -1,3 +1,4 @@
+> **Status (Ongoing — Controlled Re-Verification):** The released checkpoints reproduce the exploratory runs comparing `recipe_80ep` (10-step MSD) and `recipe_50ep_maini` (50-step MSD). Auditing the divergent trends between these two recipes identified two implementation confounders: (1) crafting APGD views in `train()` mode in the 50-epoch script (updating BatchNorm running statistics used by MSD), and (2) unmatched per-batch attack compute between `clamp` and `msd_at`. Controlled, compute-matched ablations with fixed `eval()`-mode BatchNorm and full-test 12-component AutoAttack tables are currently in progress.
 # CLAMP: a representation term for robustness to the union of ℓ∞, ℓ2 and ℓ1 attacks
 
 Code for CLAMP on CIFAR-10. A model is counted as robust on an image only if it classifies the image correctly with no attack and under every attack in all three threat models: ℓ∞ with ε = 8/255, ℓ2 with ε = 0.5 and ℓ1 with ε = 12.
