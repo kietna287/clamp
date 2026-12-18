@@ -3,7 +3,7 @@
 **Status: ongoing.** Early results are mixed and are being re-checked under controlled settings. Nothing here is a final claim.
 
 ## Idea
-Adversarial training with MSD (Maini et al., 2020) already attacks all three norms at once, but each norm can still push an image to a different place in feature space. CLAMP adds a small contrastive term on a projection head. For each training image, it pulls the ℓ∞, ℓ2 and ℓ1 adversarial views toward the clean image's embedding (with stop-gradient on the clean side) and pushes them away from views of other classes. The hope is that robustness in one norm then carries over to the others.
+This repository is initial work to experiment an idea: whether pulling the ℓ∞, ℓ2 and ℓ1 adversarial views of an image toward its clean embedding helps union robustness on top of MSD adversarial training. The goal at this stage is an observation to investigate, not a final method.
 
 A model counts as robust on an image only if it is correct on the clean image and under every attack in all three threat models (ℓ∞ ε = 8/255, ℓ2 ε = 0.5, ℓ1 ε = 12).
 
@@ -24,9 +24,10 @@ A model counts as robust on an image only if it is correct on the clean image an
 - $\tau$: temperature; $w_t = \min(1, t/10)$ ramps up over the first 10 epochs.
 - Setup: PreAct ResNet-18, CIFAR-10, projection head 512 → 512 → 128 used only in training.
 
-## Early findings
-Test-set union accuracy over 12 AutoAttack components (APGD-CE, APGD-DLR, FAB-T, Square × 3 norms), [full test set / 1,000-image subset], [mean of seeds …]:
+The pull term is an alignment loss toward a stop-gradient clean anchor (as in SimSiam), and the push term is a supervised, decoupled contrastive term over other-class views (in the spirit of SupCon and Decoupled Contrastive Learning).
 
+## Early findings
+Test-set union accuracy over 12 AutoAttack components (APGD-CE, APGD-DLR, FAB-T, Square × 3 norms) on the full 10,000-image CIFAR-10 test set, averaged over the released seeds (see Checkpoints):
 | Recipe | MSD steps | CLAMP vs MSD-AT |
 |---|---|---|
 | 80 epochs | 10 | +2.65 pp |
