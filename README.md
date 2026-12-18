@@ -7,14 +7,22 @@ Adversarial training with MSD (Maini et al., 2020) already attacks all three nor
 
 A model counts as robust on an image only if it is correct on the clean image and under every attack in all three threat models (ℓ∞ ε = 8/255, ℓ2 ε = 0.5, ℓ1 ε = 12).
 
-## Method (short)
-L = CE(f(x_msd), y) + w_t · (α · L_push + β · L_pull)
+## Method 
+```math
+\mathcal{L} = \mathrm{CE}\big(f(x^{\mathrm{msd}}), y\big) + w_t\big(\alpha\,\mathcal{L}_{\mathrm{push}} + \beta\,\mathcal{L}_{\mathrm{pull}}\big)
+```
 
-- **x_msd:** MSD adversarial example (baseline loss, unchanged).
-- **L_pull:** cosine pull of each APGD view (one per norm, 10 steps) toward the clean embedding.
-- **L_push:** log-sum-exp push away from views of other classes in the batch (temperature τ).
-- **w_t:** ramps from 0 to 1 over the first 10 epochs.
-- **Setup:** PreAct ResNet-18, CIFAR-10, projection head 512 → 512 → 128 used only in training.
+```math
+\mathcal{L}_{\mathrm{pull}} = -\frac{1}{3B}\sum_{p}\sum_{i=1}^{B}\frac{\langle z_i^{p},\ \mathrm{sg}(\bar z_i)\rangle}{\tau},
+\qquad
+\mathcal{L}_{\mathrm{push}} = \frac{1}{3B}\sum_{p}\sum_{i=1}^{B}\log\!\sum_{(q,j):\,y_j\neq y_i}\exp\!\Big(\frac{\langle z_i^{p},\ z_j^{q}\rangle}{\tau}\Big)
+```
+
+- $x^{\mathrm{msd}}$: MSD adversarial example (baseline loss, unchanged).
+- $z_i^{p}$: unit-norm embedding of the APGD view of image $i$ in norm $p \in \{\infty, 2, 1\}$ (10 steps).
+- $\bar z_i$: embedding of the clean image; $\mathrm{sg}$ = stop-gradient, so only the views move.
+- $\tau$: temperature; $w_t = \min(1, t/10)$ ramps up over the first 10 epochs.
+- Setup: PreAct ResNet-18, CIFAR-10, projection head 512 → 512 → 128 used only in training.
 
 ## Early findings
 Test-set union accuracy over 12 AutoAttack components (APGD-CE, APGD-DLR, FAB-T, Square × 3 norms), [full test set / 1,000-image subset], [mean of seeds …]:
